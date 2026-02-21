@@ -1,0 +1,86 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Android & Mobile Safety */
+body, html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  overscroll-behavior-y: none; /* Prevent pull-to-refresh */
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on buttons */
+  background-color: #000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Fonts with fallbacks */
+.font-led {
+  font-family: 'Jersey 10', 'Courier New', monospace;
+}
+.font-ui {
+  font-family: 'Chakra Petch', sans-serif;
+}
+.font-team {
+  font-family: 'Oswald', 'Arial Black', sans-serif;
+}
+
+/* LED Colors */
+.led-red { color: #ff0000; text-shadow: 0 0 8px rgba(255, 0, 0, 0.6); }
+.led-green { color: #00ff00; text-shadow: 0 0 8px rgba(0, 255, 0, 0.6); }
+.led-yellow { color: #ffff00; text-shadow: 0 0 8px rgba(255, 255, 0, 0.6); }
+.led-white { color: #ffffff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.6); }
+
+/* Matrix Background */
+.led-matrix-bg {
+  background-color: #000;
+  background-image: radial-gradient(rgba(50, 50, 50, 0.4) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Standardized Marquee Animation */
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.scrolling-container {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 100%;
+  width: max-content; /* Ensure container expands to fit content */
+  animation: marquee-scroll linear infinite;
+  will-change: transform; /* Hint to browser for optimization */
+}
+
+/* Vertical Scrolling for History */
+@keyframes scroll-vertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.animate-scroll-vertical {
+  width: 100%;
+  animation: scroll-vertical 8s linear infinite; /* Faster scrolling */
+  will-change: transform;
+}
+
+.animate-scroll-vertical:hover {
+  animation-play-state: paused;
+}
